@@ -1,100 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name') }}</title>
-
-    <!-- Tell the browser to be responsive to screen width -->
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
           integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog=="
           crossorigin="anonymous"/>
 
     <link href="{{ 'css/app.css' }}" rel="stylesheet">
+        <link href="{{ 'css/app_custom.css' }}" rel="stylesheet">
 
+    <link href="{{ asset('css/auth.css') }}" rel="stylesheet">
 </head>
-<body style="background-color:#3CB371;">
-<div style=" width:50%; background-color:white;height:100%;float: left; position:fixed;">
-     <div style="margin: auto;  text-align:center; margin-top:300px"><img src="{{asset('images/logo_bk_zed.png')}}"  width="300"             ></div>
-    </div>
-    <div style="float: right; width:50%; background-color:#3CB371;vertical-align: middle;display: inline-block;margin-top:230px">
+<body class="auth-body">
 
-<div class="login-box">
-    <div class="login-logo">
-        <a href="{{ url('/home') }}" style="color:white;font-weight:bold"><b>{{ config('app.name') }}</b></a>
-    </div>
-    <!-- /.login-logo -->
+<main class="auth">
 
-    <!-- /.login-box-body -->
-    <div class="card">
-        <div class="card-body login-card-body">
-            <p class="login-box-msg">Connexion</p>
+    {{-- ===== Panneau gauche : marque ===== --}}
+    <aside class="auth__brand">
+        <span class="auth__orb auth__orb--1"></span>
+        <span class="auth__orb auth__orb--2"></span>
+        <span class="auth__orb auth__orb--3"></span>
 
-            <form method="post" action="{{ url('/login') }}">
+        <div class="auth__brand-inner">
+            <div class="auth__logo-card">
+                <img src="{{ asset('images/logo_bk_zed.png') }}" alt="{{ config('app.name') }}">
+            </div>
+
+            <h2>Pilotez votre activité en toute simplicité</h2>
+            <p>Ventes, stock, caisse et livraisons réunis dans une seule application.</p>
+
+            <ul class="auth__features">
+                <li><i class="fas fa-boxes"></i> Produits et stock suivis en temps réel</li>
+                <li><i class="fas fa-cash-register"></i> Caisse et ventes toujours à jour</li>
+                <li><i class="fas fa-truck"></i> Livraisons organisées et tracées</li>
+            </ul>
+        </div>
+    </aside>
+
+    {{-- ===== Panneau droit : formulaire ===== --}}
+    <section class="auth__side">
+        <div class="auth__box">
+
+            <div class="auth__mobile-logo">
+                <img src="{{ asset('images/logo_bk_zed.png') }}" alt="{{ config('app.name') }}">
+            </div>
+
+            <header class="auth__head">
+                <span class="auth__eyebrow">{{ config('app.name') }}</span>
+                <h1>Connexion</h1>
+                <p>Entrez vos identifiants pour accéder à votre espace.</p>
+            </header>
+
+            <form method="post" action="{{ url('/login') }}" id="login-form" novalidate>
                 @csrf
 
-                <div class="input-group mb-3">
-                    <input type="text"
-                           name="email"
-                           value="{{ old('email') }}"
-                           placeholder="Email"
-                           class="form-control @error('email') is-invalid @enderror">
-                    <div class="input-group-append">
-                        <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+                <div class="auth-field">
+                    <label for="email">Email</label>
+                    <div class="auth-input @error('email') has-error @enderror">
+                        <i class="fas fa-envelope auth-input__icon"></i>
+                        <input id="email"
+                               type="text"
+                               name="email"
+                               value="{{ old('email') }}"
+                               placeholder="votre@email.com"
+                               autocomplete="username"
+                               autofocus>
                     </div>
                     @error('email')
-                    <span class="error invalid-feedback">{{ $message }}</span>
+                        <span class="auth-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="input-group mb-3">
-                    <input type="password"
-                           name="password"
-                           placeholder="Mot de Passe"
-                           class="form-control @error('password') is-invalid @enderror">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-lock"></span>
-                        </div>
+                <div class="auth-field">
+                    <label for="password">Mot de passe</label>
+                    <div class="auth-input @error('password') has-error @enderror">
+                        <i class="fas fa-lock auth-input__icon"></i>
+                        <input id="password"
+                               type="password"
+                               name="password"
+                               placeholder="••••••••"
+                               autocomplete="current-password">
+                        <button type="button" class="auth-input__toggle" data-toggle-password="password" aria-label="Afficher le mot de passe">
+                            <i class="fas fa-eye"></i>
+                        </button>
                     </div>
                     @error('password')
-                    <span class="error invalid-feedback">{{ $message }}</span>
+                        <span class="auth-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</span>
                     @enderror
-
                 </div>
 
-                <!--div class="row">
-                    <div class="col-8">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="remember">
-                            <label for="remember">Remember Me</label>
-                        </div>
-                    </div-->
-
-                    <div class="row ">
-                    <div class="col text-center"> <button type="submit" class="btn btn-primary btn-block">Valider</button></div>
-                    </div>
-
-                </div>
+                <button type="submit" class="auth-submit">
+                    <span>Se connecter</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
             </form>
-            
-            <!--p class="mb-1">
-                <a href="{{ route('password.request') }}">I forgot my password</a>
-            </p>
-            <p class="mb-0">
-                <a href="{{ route('register') }}" class="text-center">Register a new membership</a>
-            </p-->
-        </div>
-        <!-- /.login-card-body -->
-    </div>
 
-</div>
-<!-- /.login-box -->
+            <footer class="auth__foot">
+                © {{ date('Y') }} {{ config('app.name') }}
+            </footer>
+        </div>
+    </section>
+</main>
 
 <script src="{{ 'js/app.js' }}"></script>
 <script src="{{ 'js/jquery.md5.js' }}"></script>
+<script>
+    // Afficher / masquer le mot de passe
+    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.togglePassword);
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.querySelector('i').className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+        });
+    });
 
+    // Spinner sur le bouton pendant l'envoi
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.target.querySelector('.auth-submit').classList.add('is-loading');
+    });
+</script>
 </body>
 </html>

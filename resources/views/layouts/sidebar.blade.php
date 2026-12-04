@@ -6,7 +6,7 @@
         <span class="brand-text font-weight-light" style="color:white; font-weight:bold !important;">{{ config('app.name') }}</span>
     </a>
 
-    <div class="sidebar" style="background-color:#3CB371 !important">
+    <div class="sidebar" {{-- style="background-color:#3CB371 !important"--}}>
         <nav class="mt-2" >
             <ul class="nav nav-pills nav-sidebar flex-column"  data-widget="treeview" role="menu" data-accordion="false">
                 @include('layouts.menu')

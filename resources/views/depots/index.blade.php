@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="content-header">
+    {{--<section class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -15,7 +15,41 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section>--}}
+
+
+    <section class="content-header">
+    <div class="container-fluid">
+        <div class="hero">
+            <span class="hero__orb hero__orb--1"></span>
+            <span class="hero__orb hero__orb--2"></span>
+
+            <div class="hero__top">
+                <ol class="hero__crumb">
+                    <li><a href="{{ url('/') }}"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="is-active">Dépôts</li>
+                </ol>
+            </div>
+            <div class="hero__main">
+                <div class="hero__title">
+                    <span class="hero__icon"><i class="fas fa-cash-register"></i></span>
+                    <div>
+                        <h1>Dépôts</h1>
+                        <p>Liste des Dépôts</p>
+                    </div>
+                </div>
+                <div class="hero__actions">
+                  
+                    <a href="{{ route('depots.create') }}" class="hero-btn hero-btn--solid">
+                        <i class="fas fa-plus"></i>  Nouveau Dépôt
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
 
     <div class="content px-3">
 

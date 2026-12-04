@@ -1,16 +1,36 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Sortie de Magasin des articles des Entreprises</h1>
+    
+
+
+
+    
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="hero">
+            <span class="hero__orb hero__orb--1"></span>
+            <span class="hero__orb hero__orb--2"></span>
+
+            <div class="hero__top">
+                <ol class="hero__crumb">
+                    <li><a href="{{ url('/') }}"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="is-active">Caisse</li>
+                </ol>
+            </div>
+            <div class="hero__main">
+                <div class="hero__title">
+                    <span class="hero__icon"><i class="fas fa-cash-register"></i></span>
+                    <div>
+                        <h1>Sortie de Magasin des articles des Entreprises</h1>
+                        <p>Gestion de la Sortie de Magasin des articles des Entreprises</p>
+                    </div>
                 </div>
-                
+              
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <div class="content px-3">
 

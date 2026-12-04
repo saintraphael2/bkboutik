@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="content-header">
+    {{--<section class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -15,7 +15,40 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section>--}}
+
+  <section class="content-header">
+    <div class="container-fluid">
+        <div class="hero">
+            <span class="hero__orb hero__orb--1"></span>
+            <span class="hero__orb hero__orb--2"></span>
+
+            <div class="hero__top">
+                <ol class="hero__crumb">
+                    <li><a href="{{ url('/') }}"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="is-active">Ventes</li>
+                </ol>
+            </div>
+            <div class="hero__main">
+                <div class="hero__title">
+                    <span class="hero__icon"><i class="fas fa-cash-register"></i></span>
+                    <div>
+                        <h1>Ventes</h1>
+                        <p>Suivez, facturez et gérez toutes vos ventes en un seul endroit.</p>
+                    </div>
+                </div>
+                <div class="hero__actions">
+                    <a href="#" class="hero-btn hero-btn--ghost">
+                        <i class="fas fa-file-export"></i> Exporter
+                    </a>
+                    <a href="{{ route('ventes.create') }}" class="hero-btn hero-btn--solid">
+                        <i class="fas fa-plus"></i> Nouvelle vente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
     <div class="content px-3">
 
@@ -71,6 +104,14 @@
     @endif
 @endsection
 <script>
+     $(function() {
+        var table = $('#dataTableBuilder').DataTable();
+        var json = table.rows().data();
+        $('#dataTableBuilder').on( 'draw.dt', function () {
+            console.log(table.ajax.json().total)
+                $(".dataTables_info").append('.   Montant Total : <b>' +new Intl.NumberFormat().format(table.ajax.json().total)+ ' CFA </b>');
+        } );
+    } );
     function regenerer(versement){
         $.ajaxSetup({
         headers: {

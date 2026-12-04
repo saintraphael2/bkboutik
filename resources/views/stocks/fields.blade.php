@@ -41,4 +41,4 @@
 <div class="form-group col-sm-2">
     {!! Form::label('prix_entreprise', 'Prix Entreprise:') !!}
     {!! Form::number('prix_entreprise', null, ['class' => 'form-control']) !!}
-</div>-->
+</div>

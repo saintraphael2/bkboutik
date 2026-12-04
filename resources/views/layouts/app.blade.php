@@ -45,6 +45,7 @@
  
 
     <link href="{{asset('css/app.css')}}" rel="stylesheet">
+    <link href="{{asset('css/app_custom.css')}}" rel="stylesheet">
     <link href="{{asset('css/form-steps.css')}}" rel="stylesheet">
     <link href="{{asset('css/factures.css')}}" rel="stylesheet">
     <link href="{{asset('bootstrap-fileinput/css/fileinput.min.css')}}" rel="stylesheet">
@@ -101,14 +102,14 @@
         <ul class="navbar-nav ml-auto">
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                    <img src="{{asset('images/logo_bk_zed.png')}}"
+                    <img src="{{asset('images/profil.jpg')}}"
                          class="user-image img-circle elevation-2" alt="User Image">
                     <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                     <!-- User image -->
                     <li class="user-header bg-primary">
-                        <img src="{{asset('images/logo_bk_zed.png')}}"
+                        <img src="{{asset('images/profil.jpg')}}"
                              class="img-circle elevation-2"
                              alt="User Image">
                         <p>

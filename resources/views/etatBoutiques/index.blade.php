@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="content-header">
+    {{--<section class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -12,7 +12,35 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section>--}}
+
+
+ <section class="content-header">
+    <div class="container-fluid">
+        <div class="hero">
+            <span class="hero__orb hero__orb--1"></span>
+            <span class="hero__orb hero__orb--2"></span>
+
+            <div class="hero__top">
+                <ol class="hero__crumb">
+                    <li><a href="{{ url('/') }}"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="is-active">Etat de la Caisse</li>
+                </ol>
+            </div>
+            <div class="hero__main">
+                <div class="hero__title">
+                    <span class="hero__icon"><i class="fas fa-cash-register"></i></span>
+                    <div>
+                        <h1>Etat de la Caisse</h1>
+                        <p>Gestion des Etat de la Caisse</p>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</section>
+
     <div class="content px-3">
 
 @include('flash::message')
